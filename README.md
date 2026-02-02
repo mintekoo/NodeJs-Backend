@@ -1,10 +1,4 @@
----
 
-# ABAY eQub Backend
-
-**A modular, production-ready Node.js backend** using Express, Sequelize (MySQL), JWT authentication, and modern best practices for security, logging, and scalability.
-
----
 
 ## Table of Contents
 
