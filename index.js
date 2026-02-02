@@ -1,3 +1,3 @@
 // index.js
 import 'dotenv/config';
-import './src/server.js'
+import './src/server.js';
