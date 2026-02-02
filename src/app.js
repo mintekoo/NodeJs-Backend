@@ -5,6 +5,7 @@ import helmet from 'helmet';
 import morgan from 'morgan';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
+import mainRoutes from '#routes/mainRoutes.js';
 
 const app = express();
 app.use(helmet());
@@ -24,5 +25,17 @@ app.get('/', (req, res) => {
 
   res.status(200).send('Hello from ABAY eQub!');
 });
+
+app.get('/health', (req, res) => {
+  res
+    .status(200)
+    .json({
+      status: 'OK',
+      timestamp: new Date().toISOString(),
+      uptime: process.uptime(),
+    });
+});
+
+app.use('/api', mainRoutes);
 
 export default app;
