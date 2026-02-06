@@ -6,6 +6,7 @@ import morgan from 'morgan';
 import cors from 'cors';
 import cookieParser from 'cookie-parser';
 import mainRoutes from '#routes/mainRoutes.js';
+import { errorHandler } from '#errors/errorHandler.js';
 
 const app = express();
 app.use(helmet());
@@ -21,21 +22,34 @@ app.use(
 );
 
 app.get('/', (req, res) => {
-  logger.info('Starting ABAY eQub API');
+  logger.info('Starting backend API');
 
-  res.status(200).send('Hello from ABAY eQub!');
+  res.status(200).send('Hello from backend!');
 });
 
 app.get('/health', (req, res) => {
-  res
-    .status(200)
-    .json({
-      status: 'OK',
-      timestamp: new Date().toISOString(),
-      uptime: process.uptime(),
-    });
+  res.status(200).json({
+    status: 'OK',
+    timestamp: new Date().toISOString(),
+    uptime: process.uptime(),
+  });
 });
 
 app.use('/api', mainRoutes);
+
+// ========================
+// 404 Handler
+// ========================
+app.use((req, res, _next) => {
+  res.status(404).json({
+    success: false,
+    message: `Route not found: ${req.originalUrl}`,
+  });
+});
+
+// ========================
+// Global Error Handler
+// ========================
+app.use(errorHandler);
 
 export default app;

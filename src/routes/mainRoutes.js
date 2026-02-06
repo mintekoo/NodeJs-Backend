@@ -5,7 +5,7 @@ import authRoutes from './authRoutes.js';
 const router = express.Router();
 
 // Health check route
-router.get('/health', (req, res) => {
+router.get('/', (req, res) => {
   res.status(200).json({
     status: 'OK',
     timestamp: new Date().toISOString(),

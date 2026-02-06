@@ -1,3 +1,4 @@
+//src/config/logger.js
 import winston from 'winston';
 
 const logger = winston.createLogger({
@@ -7,9 +8,9 @@ const logger = winston.createLogger({
     winston.format.errors({ stack: true }),
     winston.format.json())
   ),
-  defaultMeta: { service: 'ABAY-eQub-api' },
+  defaultMeta: { service: 'User-Services-api' },
   transports: [
-    new winston.transports.File({ filename: 'logs/error.lg', level: 'error' }),
+    new winston.transports.File({ filename: 'logs/error.log', level: 'error' }),
     new winston.transports.File({ filename: 'logs/combined.log' }),
   ],
 });

@@ -5,6 +5,7 @@
   "main": "index.js",
   "imports": {
     "#config/*": "./src/config/*",
+    "#errors/*": "./src/errors/*",
     "#controllers/*": "./src/controllers/*",
     "#middleware/*": "./src/middleware/*",
     "#models/*": "./src/models/*",
